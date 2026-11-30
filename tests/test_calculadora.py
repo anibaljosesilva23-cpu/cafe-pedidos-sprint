@@ -1,6 +1,6 @@
 from datetime import date
 from app.calculadora import calcular_resumen_pedido
-
+import pytest
 
 def test_r1_pedido_simple_tinto():
     res = calcular_resumen_pedido([{"producto": "TINTO", "cantidad": 2}], hoy=date(2026, 11, 2))
@@ -28,3 +28,11 @@ def test_r3_aplica_descuento_del_10_porciento():
         hoy=date(2026, 11, 2),
     )
     assert res == {"subtotal": 52000, "descuento": 5200, "total": 46800}
+
+
+def test_r6_rechaza_mas_de_10_unidades_por_producto():
+    with pytest.raises(ValueError):
+        calcular_resumen_pedido(
+            [{"producto": "TINTO", "cantidad": 11}],
+            hoy=date(2026, 11, 2),
+        )
