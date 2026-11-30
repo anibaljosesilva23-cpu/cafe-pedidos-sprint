@@ -9,6 +9,7 @@ PRECIOS_PRODUCTOS: dict[str, int] = {
 
 UMBRAL_DESCUENTO_R3 = 20000
 PORCENTAJE_DESCUENTO_R3 = 0.10
+LIMITE_MAXIMO_PRODUCTO = 10
 
 
 def calcular_resumen_pedido(
@@ -21,6 +22,10 @@ def calcular_resumen_pedido(
     for item in items:
         producto = str(item["producto"]).upper()
         cantidad = int(item["cantidad"])
+        if cantidad > LIMITE_MAXIMO_PRODUCTO:
+            raise ValueError(
+                f"Cantidad excede el limite de {LIMITE_MAXIMO_PRODUCTO} unidades para {producto}"
+            )
         if producto not in PRECIOS_PRODUCTOS:
             raise ValueError(f"Producto desconocido: {producto}")
         subtotal += PRECIOS_PRODUCTOS[producto] * cantidad
