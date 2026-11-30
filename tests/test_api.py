@@ -17,3 +17,7 @@ def test_endpoint_pedido_basico():
     )
     assert resp.status_code == 200
     assert resp.json() == {"subtotal": 6000, "descuento": 0, "total": 6000}
+
+
+def test_fallo_temporal_captura():
+    assert False
